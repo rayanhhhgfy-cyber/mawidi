@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b2b2e;
+  --color-teal: #0e5a5e;
+  --color-teal-dark: #083f43;
+  --color-teal-light: #e6f2f1;
+  --color-sand: #f6efe3;
+  --color-coral: #ff6b4a;
+  --color-gold: #e9b44c;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+  --shadow-soft: 0 20px 50px -20px rgba(8,63,67,.35);
+  --shadow-card: 0 10px 30px -12px rgba(8,63,67,.25);
+}
+
+body { @apply bg-sand text-ink font-sans antialiased; }
+
+@utility card { @apply bg-white rounded-3xl shadow-card border border-teal/10; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none bg-coral text-white px-6 py-3 shadow-soft hover:brightness-110; }
+@utility btn-teal { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none bg-teal text-white px-6 py-3 hover:bg-teal-dark; }
+@utility btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[.98] px-4 py-2 text-teal hover:bg-teal-light; }
+@utility input { @apply w-full rounded-2xl border border-teal/20 bg-white px-4 py-3 outline-none focus:border-teal focus:ring-2 focus:ring-teal/20; }
+@utility chip { @apply rounded-full px-4 py-2 text-sm font-semibold border transition cursor-pointer; }
+@utility chip-on { @apply bg-teal text-white border-teal; }
+@utility chip-off { @apply bg-white text-ink border-teal/20 hover:border-teal; }
+@utility slot { @apply rounded-2xl border px-3 py-2.5 text-sm font-semibold transition cursor-pointer text-center; }
+@utility slot-on { @apply bg-coral text-white border-coral shadow-soft; }
+@utility slot-off { @apply bg-white border-teal/20 hover:border-coral hover:text-coral; }
+@utility badge { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold; }
+.pattern { background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0); background-size: 22px 22px; }

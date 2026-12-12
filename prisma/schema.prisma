@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  phone String @default("")
+  passwordHash String
+  role String @default("customer") // customer | owner | admin
+  createdAt DateTime @default(now())
+  businesses Business[] @relation("OwnerBusinesses")
+  bookings Booking[]
+  reviews Review[]
+  notifications Notification[]
+}
+model Business {
+  id String @id @default(cuid())
+  slug String @unique
+  name String
+  nameEn String
+  category String // clinic | barber | salon | restaurant | physio | detailing
+  city String
+  address String
+  phone String
+  description String
+  descriptionEn String
+  emoji String @default("🏪")
+  gradient String @default("from-teal to-coral")
+  depositPercent Int @default(0)
+  active Boolean @default(true)
+  ownerId String
+  owner User @relation("OwnerBusinesses", fields:[ownerId], references:[id])
+  services Service[]
+  staff Staff[]
+  hours WorkingHours[]
+  bookings Booking[]
+  reviews Review[]
+  createdAt DateTime @default(now())
+}
+model Service {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId], references:[id], onDelete:Cascade)
+  name String
+  nameEn String
+  durationMin Int
+  priceJod Float
+  active Boolean @default(true)
+  bookings Booking[]
+}
+model Staff {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId], references:[id], onDelete:Cascade)
+  name String
+  title String
+  active Boolean @default(true)
+  bookings Booking[]
+}
+model WorkingHours {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId], references:[id], onDelete:Cascade)
+  dayOfWeek Int // 0 Sunday .. 6 Saturday
+  openMin Int
+  closeMin Int
+  closed Boolean @default(false)
+  @@unique([businessId, dayOfWeek])
+}
+model Booking {
+  id String @id @default(cuid())
+  reference String @unique
+  businessId String
+  business Business @relation(fields:[businessId], references:[id])
+  serviceId String
+  service Service @relation(fields:[serviceId], references:[id])
+  staffId String?
+  staff Staff? @relation(fields:[staffId], references:[id])
+  customerId String?
+  customer User? @relation(fields:[customerId], references:[id])
+  guestName String @default("")
+  guestPhone String @default("")
+  date String // YYYY-MM-DD local
+  startMin Int
+  endMin Int
+  status String @default("pending") // pending|confirmed|cancelled|completed|no_show
+  paymentStatus String @default("pay_at_venue") // pay_at_venue|deposit_due|paid_online
+  totalJod Float
+  depositJod Float @default(0)
+  notes String @default("")
+  createdAt DateTime @default(now())
+  review Review?
+  @@index([businessId, date])
+  @@index([staffId, date])
+}
+model Review {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId], references:[id], onDelete:Cascade)
+  bookingId String @unique
+  booking Booking @relation(fields:[bookingId], references:[id])
+  customerId String?
+  customer User? @relation(fields:[customerId], references:[id])
+  authorName String
+  rating Int
+  text String
+  createdAt DateTime @default(now())
+}
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  title String
+  body String
+  kind String @default("info")
+  read Boolean @default(false)
+  createdAt DateTime @default(now())
+}
